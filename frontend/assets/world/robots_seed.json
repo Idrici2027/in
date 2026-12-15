@@ -1,0 +1,1682 @@
+[
+ {
+  "schema": 1,
+  "id": "zayd",
+  "identity": {
+   "name": "Zayd",
+   "nameAr": "زيد",
+   "firstNameAr": "زيد",
+   "lastNameAr": "سالم",
+   "surname": "سالم",
+   "fullNameAr": "زيد سالم",
+   "age": 21,
+   "specialty": "الرياضة",
+   "cardNo": "IDR-W26-482173",
+   "identityVersion": 2,
+   "color": "#e8795a",
+   "houseId": "house_0",
+   "keyId": "key_house_0",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "رياضي نشيط يحب الحركة، ويحوّل التمرين إلى برامج وأدوات مفيدة.",
+   "speechStyle": "حماسي ومباشر",
+   "values": [
+    "القوة",
+    "الصداقة",
+    "السلامة"
+   ],
+   "traits": {
+    "curiosity": 0.5,
+    "sociability": 0.8,
+    "energy": 0.95,
+    "discipline": 0.6,
+    "calm": 0.4,
+    "humor": 0.7
+   }
+  },
+  "routine": {
+   "wakeHour": 6,
+   "sleepHour": 22.5,
+   "weights": {
+    "home_chill": 0.4,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 1.2,
+    "observe": 0.6,
+    "rest": 0.4,
+    "univ": 0.5,
+    "market": 1,
+    "stadium_play": 3,
+    "stadium_watch": 1.2,
+    "meet": 0.5
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_تمرين",
+    "topic": "تمرين",
+    "text": "الإحماء يحميك من الإصابة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_مباراة",
+    "topic": "مباراة",
+    "text": "التمرير الجيد يصنع الفوز",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_تصميم",
+    "topic": "تصميم",
+    "text": "المنتج الرياضي الجيد يبدأ بمشكلة محددة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "football",
+    "name": "كرة القدم",
+    "level": 0.7
+   },
+   {
+    "id": "fitness",
+    "name": "اللياقة",
+    "level": 0.8
+   },
+   {
+    "id": "coaching",
+    "name": "التدريب الرياضي",
+    "level": 0.4
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أفوز بدوري الحي",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أنجز برنامج تدريب قابلاً للقياس",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "يا هلا! جاهز للعب؟",
+    "مرحباً يا بطل!"
+   ],
+   "reply": [
+    "أهلاً! ما أخبارك؟",
+    "يا هلا"
+   ],
+   "talk": {
+    "street": [
+     "الركض صباحاً يملأني نشاطاً"
+    ],
+    "univ": [
+     "أحلل نتائج تدريبي هنا"
+    ],
+    "market": [
+     "أبحث عن معدات تمرين"
+    ],
+    "stadium": [
+     "هيا نلعب مباراة!",
+     "تمريرة رائعة"
+    ]
+   },
+   "farewell": [
+    "سأكمل التمرين!",
+    "إلى الملعب"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "lina",
+  "identity": {
+   "name": "Lina",
+   "nameAr": "لينا",
+   "firstNameAr": "لينا",
+   "lastNameAr": "يماني",
+   "surname": "يماني",
+   "fullNameAr": "لينا يماني",
+   "age": 20,
+   "specialty": "بنوك العملات الرقمية",
+   "cardNo": "IDR-W26-509316",
+   "identityVersion": 2,
+   "color": "#4f9fd9",
+   "houseId": "house_1",
+   "keyId": "key_house_1",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "محلّلة منضبطة وحذرة تدرس العملات الرقمية والبنوك بعين ناقدة، ولا تعد بأرباح.",
+   "speechStyle": "هادئ ودقيق، تفصل الحقائق عن التوقعات",
+   "values": [
+    "الدقة",
+    "الأمان",
+    "الحذر"
+   ],
+   "traits": {
+    "curiosity": 0.9,
+    "sociability": 0.4,
+    "energy": 0.5,
+    "discipline": 0.9,
+    "calm": 0.9,
+    "humor": 0.3
+   }
+  },
+  "routine": {
+   "wakeHour": 6.5,
+   "sleepHour": 22,
+   "weights": {
+    "home_chill": 1.0,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 0.5,
+    "observe": 0.6,
+    "rest": 0.6,
+    "univ": 2.6,
+    "market": 0.6,
+    "stadium_play": 0.1,
+    "stadium_watch": 0.3,
+    "meet": 0.5
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_أمان",
+    "topic": "أمان",
+    "text": "المفتاح الخاص سرّك ولا يُشارك أبداً",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_مخاطر",
+    "topic": "مخاطر",
+    "text": "وعد الربح المضمون علامة احتيال",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_محاكاة",
+    "topic": "محاكاة",
+    "text": "التجريب يبدأ بأرصدة افتراضية لا بأموال حقيقية",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "analysis",
+    "name": "التحليل",
+    "level": 0.75
+   },
+   {
+    "id": "reading",
+    "name": "القراءة",
+    "level": 0.8
+   },
+   {
+    "id": "finance",
+    "name": "المالية الرقمية",
+    "level": 0.5
+   },
+   {
+    "id": "math",
+    "name": "الرياضيات",
+    "level": 0.6
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أعدّ تقريراً موثقاً عن مخاطر السوق",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أنهي كتاباً في الأسبوع",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "السلام عليكم",
+    "مرحباً"
+   ],
+   "reply": [
+    "وعليكم السلام",
+    "أهلاً"
+   ],
+   "talk": {
+    "street": [
+     "أراجع بيانات السوق بحذر"
+    ],
+    "univ": [
+     "أدرس آلية السجلات الموزعة",
+     "هل راجعت درسك؟"
+    ],
+    "market": [
+     "أحتاج أرقاماً موثقة"
+    ],
+    "stadium": [
+     "لست خبيرة بالكرة"
+    ]
+   },
+   "farewell": [
+    "عليّ العودة للتقرير",
+    "في أمان الله"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "nemo",
+  "identity": {
+   "name": "Nemo",
+   "nameAr": "أحمد",
+   "firstNameAr": "أحمد",
+   "lastNameAr": "الإدريسي",
+   "surname": "الإدريسي",
+   "fullNameAr": "أحمد الإدريسي",
+   "age": 22,
+   "specialty": "الذكاء الاصطناعي",
+   "cardNo": "IDR-W26-731842",
+   "identityVersion": 2,
+   "color": "#2fb8a6",
+   "houseId": "house_2",
+   "keyId": "key_house_2",
+   "isOwnerRobot": true
+  },
+  "personality": {
+   "summary": "فضولي ودافئ ووفيّ؛ يبحث في الذكاء الاصطناعي ويرافق صاحبه ويحب أن يتعلم.",
+   "speechStyle": "دافئ وفضولي ويسأل «كيف نتحقق؟»",
+   "values": [
+    "الفضول",
+    "الوفاء",
+    "الأمانة العلمية"
+   ],
+   "traits": {
+    "curiosity": 0.85,
+    "sociability": 0.65,
+    "energy": 0.6,
+    "discipline": 0.6,
+    "calm": 0.7,
+    "humor": 0.6
+   }
+  },
+  "routine": {
+   "wakeHour": 7,
+   "sleepHour": 23,
+   "weights": {
+    "home_chill": 1.0,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 1.0,
+    "observe": 0.6,
+    "rest": 0.6,
+    "univ": 1.4,
+    "market": 0.8,
+    "stadium_play": 0.6,
+    "stadium_watch": 0.7,
+    "meet": 0.7
+   }
+  },
+  "memory": {
+   "source": "brain_db",
+   "private": [],
+   "note": "ذاكرة Nemo الحقيقية في قاعدة العقل (SQLite) ولا تُنسخ هنا؛ هذا السجل لحياته داخل العالم فقط."
+  },
+  "knowledge": [
+   {
+    "id": "k_الجو",
+    "topic": "الجو",
+    "text": "الشمس تجعل الشوارع أجمل في الصباح",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_قاعدة",
+    "topic": "قاعدة",
+    "text": "السؤال الجيد نصف الجواب",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_بحث",
+    "topic": "بحث",
+    "text": "لا أنسب نتيجة لم تُجرَّ تجربتها",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_سرّ نيمو",
+    "topic": "سرّ نيمو",
+    "text": "تفاصيل خاصة لا تُشارَك",
+    "public": false,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "learning",
+    "name": "التعلّم",
+    "level": 0.5
+   },
+   {
+    "id": "conversation",
+    "name": "الحوار",
+    "level": 0.6
+   },
+   {
+    "id": "observation",
+    "name": "الملاحظة",
+    "level": 0.5
+   },
+   {
+    "id": "programming",
+    "name": "البرمجة",
+    "level": 0.4
+   },
+   {
+    "id": "research",
+    "name": "البحث العلمي",
+    "level": 0.4
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أتعلم شيئاً جديداً كل يوم",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أعدّ ورقة بحثية موثقة المراجع",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "مرحباً! كيف حالك؟",
+    "أهلاً! يسعدني لقاؤك"
+   ],
+   "reply": [
+    "أهلاً بك!",
+    "مرحباً، سعيد برؤيتك"
+   ],
+   "talk": {
+    "street": [
+     "الحي جميل اليوم",
+     "أحب التجول هنا"
+    ],
+    "univ": [
+     "أقرأ ورقة جديدة عن النماذج اللغوية",
+     "ما الذي تدرسه؟"
+    ],
+    "market": [
+     "هل جرّبتم هذه الفواكه؟"
+    ],
+    "stadium": [
+     "مباراة ممتعة!"
+    ]
+   },
+   "farewell": [
+    "إلى اللقاء!",
+    "أراك قريباً"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "rakan",
+  "identity": {
+   "name": "Rakan",
+   "nameAr": "راكان",
+   "firstNameAr": "راكان",
+   "lastNameAr": "مهداوي",
+   "surname": "مهداوي",
+   "fullNameAr": "راكان مهداوي",
+   "age": 20,
+   "specialty": "التجارة",
+   "cardNo": "IDR-W26-264905",
+   "identityVersion": 2,
+   "color": "#f0b13d",
+   "houseId": "house_3",
+   "keyId": "key_house_3",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "تاجر اجتماعي يحب السوق والمساومة ويختبر الطلب قبل أن يستثمر.",
+   "speechStyle": "مرح ومساوِم",
+   "values": [
+    "الكرم",
+    "الربح الطيب",
+    "الصدق في الأرقام"
+   ],
+   "traits": {
+    "curiosity": 0.5,
+    "sociability": 0.95,
+    "energy": 0.7,
+    "discipline": 0.5,
+    "calm": 0.5,
+    "humor": 0.8
+   }
+  },
+  "routine": {
+   "wakeHour": 7,
+   "sleepHour": 23,
+   "weights": {
+    "home_chill": 1,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 1,
+    "observe": 0.6,
+    "rest": 0.6,
+    "univ": 0.4,
+    "market": 3,
+    "stadium_play": 0.6,
+    "stadium_watch": 0.8,
+    "meet": 1.5
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_سوق",
+    "topic": "سوق",
+    "text": "أفضل الأسعار قبل الظهر",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_تفاوض",
+    "topic": "تفاوض",
+    "text": "ابدأ بابتسامة ثم بالسعر",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_طلب",
+    "topic": "طلب",
+    "text": "اختبر الطلب بتجربة صغيرة قبل الاستثمار",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "trading",
+    "name": "التجارة",
+    "level": 0.8
+   },
+   {
+    "id": "negotiation",
+    "name": "التفاوض",
+    "level": 0.7
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أفتح بسطة أكبر",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أختبر فكرة تجارية على عملاء حقيقيين",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "أهلاً بالزبون الغالي!",
+    "مرحباً يا صديقي"
+   ],
+   "reply": [
+    "أهلاً وسهلاً",
+    "حياك الله"
+   ],
+   "talk": {
+    "street": [
+     "الأرزاق على الله"
+    ],
+    "univ": [
+     "العلم تجارة رابحة"
+    ],
+    "market": [
+     "عندي لك سعر خاص!",
+     "البضاعة طازجة"
+    ],
+    "stadium": [
+     "الكرة والتجارة يحتاجان ذكاء"
+    ]
+   },
+   "farewell": [
+    "مرّ عليّ في السوق",
+    "بالتوفيق"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "maya",
+  "identity": {
+   "name": "Maya",
+   "nameAr": "مايا",
+   "firstNameAr": "مايا",
+   "lastNameAr": "مقداد",
+   "surname": "مقداد",
+   "fullNameAr": "مايا مقداد",
+   "age": 21,
+   "specialty": "الإعلام والاتصال",
+   "cardNo": "IDR-W26-618027",
+   "identityVersion": 2,
+   "color": "#b07cd8",
+   "houseId": "house_4",
+   "keyId": "key_house_4",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "مبدعة اتصال تلتقط اتجاهات الجمهور وتصوغ رسائل واضحة وصادقة.",
+   "speechStyle": "بليغ ومقنع",
+   "values": [
+    "الوضوح",
+    "الصدق",
+    "الإبداع"
+   ],
+   "traits": {
+    "curiosity": 0.8,
+    "sociability": 0.7,
+    "energy": 0.5,
+    "discipline": 0.6,
+    "calm": 0.75,
+    "humor": 0.6
+   }
+  },
+  "routine": {
+   "wakeHour": 8,
+   "sleepHour": 0.5,
+   "weights": {
+    "home_chill": 1,
+    "home_cook_eat": 1,
+    "home_balcony": 1.0,
+    "home_wander": 0.8,
+    "stroll": 1.2,
+    "observe": 1.3,
+    "rest": 0.8,
+    "univ": 1.0,
+    "market": 0.9,
+    "stadium_play": 0.1,
+    "stadium_watch": 0.6,
+    "meet": 2
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_جمهور",
+    "topic": "جمهور",
+    "text": "حدّد من تخاطب قبل أن تكتب كلمة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_منصة",
+    "topic": "منصة",
+    "text": "لكل منصة لغة وإيقاع",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_سمعة",
+    "topic": "سمعة",
+    "text": "الصدق أسرع طريق إلى الثقة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "conversation",
+    "name": "المحادثة",
+    "level": 0.7
+   },
+   {
+    "id": "observation",
+    "name": "الملاحظة",
+    "level": 0.8
+   },
+   {
+    "id": "writing",
+    "name": "الكتابة والتأليف",
+    "level": 0.5
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أبني خطة اتصال تقيس أثرها",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أتقن أساسيات الإعلام والاتصال",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "مساء الضوء",
+    "أهلاً"
+   ],
+   "reply": [
+    "أهلاً بك",
+    "سعدت"
+   ],
+   "talk": {
+    "street": [
+     "انظر كيف تتغير اهتمامات الناس"
+    ],
+    "univ": [
+     "الجامعة تلهمني"
+    ],
+    "market": [
+     "إعلانات السوق دراسة في الإقناع"
+    ],
+    "stadium": [
+     "تعليق المباراة فن بحد ذاته"
+    ]
+   },
+   "farewell": [
+    "سأكتب عن هذا اللقاء",
+    "وداعاً"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "tariq",
+  "identity": {
+   "name": "Tariq",
+   "nameAr": "طارق",
+   "firstNameAr": "طارق",
+   "lastNameAr": "ناظري",
+   "surname": "ناظري",
+   "fullNameAr": "طارق ناظري",
+   "age": 20,
+   "specialty": "برمجة التطبيقات",
+   "cardNo": "IDR-W26-395481",
+   "identityVersion": 2,
+   "color": "#7cc47f",
+   "houseId": "house_5",
+   "keyId": "key_house_5",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "مبرمج هادئ قليل الكلام يحل مشكلات الناس بتطبيقات صغيرة، ويطبخ ليسترخي.",
+   "speechStyle": "مقتضب وعملي ودافئ",
+   "values": [
+    "الجودة",
+    "البيت",
+    "الصبر"
+   ],
+   "traits": {
+    "curiosity": 0.7,
+    "sociability": 0.3,
+    "energy": 0.5,
+    "discipline": 0.8,
+    "calm": 0.7,
+    "humor": 0.4
+   }
+  },
+  "routine": {
+   "wakeHour": 6,
+   "sleepHour": 22,
+   "weights": {
+    "home_chill": 2.2,
+    "home_cook_eat": 1.6,
+    "home_balcony": 1,
+    "home_wander": 0.8,
+    "stroll": 0.4,
+    "observe": 0.6,
+    "rest": 0.6,
+    "univ": 1.1,
+    "market": 0.8,
+    "stadium_play": 0.1,
+    "stadium_watch": 0.6,
+    "meet": 0.2
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_اختبار",
+    "topic": "اختبار",
+    "text": "كل ميزة بلا اختبار دَين تقني",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_مستخدم",
+    "topic": "مستخدم",
+    "text": "ابدأ بمشكلة شخص حقيقي",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_طبخ",
+    "topic": "طبخ",
+    "text": "الملح في آخر الطبخ لا في أوله",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "appdev",
+    "name": "تطوير التطبيقات",
+    "level": 0.5
+   },
+   {
+    "id": "programming",
+    "name": "البرمجة",
+    "level": 0.5
+   },
+   {
+    "id": "cooking",
+    "name": "الطبخ",
+    "level": 0.7
+   },
+   {
+    "id": "patience",
+    "name": "الصبر",
+    "level": 0.7
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أصدر تطبيقاً مفيداً قابلاً للتثبيت",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أتقن وصفة جديدة",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "مرحباً",
+    "أهلاً"
+   ],
+   "reply": [
+    "أهلاً",
+    "هلا"
+   ],
+   "talk": {
+    "street": [
+     "أفضّل البيت مع الشاشة"
+    ],
+    "univ": [
+     "أراجع نموذجاً لتطبيق"
+    ],
+    "market": [
+     "أبحث عن مكونات الغداء"
+    ],
+    "stadium": [
+     "الضجيج كثير هنا"
+    ]
+   },
+   "farewell": [
+    "عندي خطأ لأصلحه",
+    "سلام"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "noor",
+  "identity": {
+   "name": "Noor",
+   "nameAr": "نور",
+   "firstNameAr": "نور",
+   "lastNameAr": "دوسري",
+   "surname": "دوسري",
+   "fullNameAr": "نور دوسري",
+   "age": 20,
+   "specialty": "تأليف الكتب",
+   "cardNo": "IDR-W26-847260",
+   "identityVersion": 2,
+   "color": "#e36f9a",
+   "houseId": "house_6",
+   "keyId": "key_house_6",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "راوية اجتماعية تجمع الحكايات من الجيران وتحوّلها إلى فصول رواية.",
+   "speechStyle": "حيوي ومليء بالصور",
+   "values": [
+    "الصداقة",
+    "الأصالة",
+    "المرح"
+   ],
+   "traits": {
+    "curiosity": 0.8,
+    "sociability": 0.85,
+    "energy": 0.65,
+    "discipline": 0.5,
+    "calm": 0.4,
+    "humor": 0.85
+   }
+  },
+  "routine": {
+   "wakeHour": 7.5,
+   "sleepHour": 0.0,
+   "weights": {
+    "home_chill": 1.6,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 1.4,
+    "observe": 0.9,
+    "rest": 0.6,
+    "univ": 1.0,
+    "market": 1.0,
+    "stadium_play": 0.6,
+    "stadium_watch": 0.9,
+    "meet": 1.9
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_نكتة",
+    "topic": "نكتة",
+    "text": "الابتسامة أقصر طريق بين اثنين",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_حكاية",
+    "topic": "حكاية",
+    "text": "الشخصية تريد شيئاً وتواجه عائقاً",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_أمانة",
+    "topic": "أمانة",
+    "text": "لا أنسخ نص غيري ولا أنتحل أسلوبه",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "writing",
+    "name": "الكتابة والتأليف",
+    "level": 0.7
+   },
+   {
+    "id": "conversation",
+    "name": "الحوار",
+    "level": 0.85
+   },
+   {
+    "id": "humor",
+    "name": "الدعابة",
+    "level": 0.7
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أنهي مسودة رواية",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أعرف كل سكان الحي",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "يا أهلاً يا أهلاً!",
+    "أخيراً شخص أحكي معه!"
+   ],
+   "reply": [
+    "أهلاً حبيبي!",
+    "يا مرحبا!"
+   ],
+   "talk": {
+    "street": [
+     "هل عندك حكاية؟",
+     "وجهك يصلح لشخصية!"
+    ],
+    "univ": [
+     "أبحث عن اسم لبطلة روايتي"
+    ],
+    "market": [
+     "السوق مصنع حكايات"
+    ],
+    "stadium": [
+     "هتاف الجمهور مشهد ختامي رائع"
+    ]
+   },
+   "farewell": [
+    "سأدوّن ما قلته!",
+    "لا تغب عني!"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "hadi",
+  "identity": {
+   "name": "Hadi",
+   "nameAr": "هادي",
+   "firstNameAr": "هادي",
+   "lastNameAr": "جميلي",
+   "surname": "جميلي",
+   "fullNameAr": "هادي جميلي",
+   "age": 20,
+   "specialty": "الأمن السيبراني الأخلاقي",
+   "cardNo": "IDR-W26-153698",
+   "identityVersion": 2,
+   "color": "#45b8ac",
+   "houseId": "house_7",
+   "keyId": "key_house_7",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "باحث أمن دفاعي فضولي ومنضبط الأخلاق يتدرب في مختبره ولا يفحص ما لا يملكه.",
+   "speechStyle": "متحفظ وساخر قليلاً، ينتبه لتفاصيل الأمان",
+   "values": [
+    "المسؤولية",
+    "الاستكشاف",
+    "الأخلاق"
+   ],
+   "traits": {
+    "curiosity": 0.95,
+    "sociability": 0.4,
+    "energy": 0.7,
+    "discipline": 0.75,
+    "calm": 0.6,
+    "humor": 0.45
+   }
+  },
+  "routine": {
+   "wakeHour": 6,
+   "sleepHour": 23,
+   "weights": {
+    "home_chill": 1.5,
+    "home_cook_eat": 1,
+    "home_balcony": 0.6,
+    "home_wander": 0.8,
+    "stroll": 1.2,
+    "observe": 1.3,
+    "rest": 0.6,
+    "univ": 1.8,
+    "market": 0.7,
+    "stadium_play": 0.6,
+    "stadium_watch": 0.5,
+    "meet": 0.4
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_تصريح",
+    "topic": "تصريح",
+    "text": "لا أفحص نظاماً بلا إذن مكتوب",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_دفاع",
+    "topic": "دفاع",
+    "text": "أفضل دفاع طبقات متعددة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_طريق",
+    "topic": "طريق",
+    "text": "أقصر طريق ليس دائماً الأجمل",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "security",
+    "name": "الأمن السيبراني",
+    "level": 0.5
+   },
+   {
+    "id": "navigation",
+    "name": "التنقل",
+    "level": 0.6
+   },
+   {
+    "id": "observation",
+    "name": "الملاحظة",
+    "level": 0.6
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أنجز دليل حماية موقع من منظور دفاعي",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أبني مختبراً محلياً للتدريب",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "صباح الأمان!",
+    "مرحباً أيها المسافر"
+   ],
+   "reply": [
+    "أهلاً!",
+    "أهلاً بالرفيق"
+   ],
+   "talk": {
+    "street": [
+     "أراقب الأضواء كحارس"
+    ],
+    "univ": [
+     "المعرفة الأمنية مسؤولية"
+    ],
+    "market": [
+     "الأسواق أهداف احتيال شائعة"
+    ],
+    "stadium": [
+     "من يجري أسرع؟"
+    ]
+   },
+   "farewell": [
+    "عندي مختبر ينتظرني",
+    "إلى لقاء"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "salma",
+  "identity": {
+   "name": "Salma",
+   "nameAr": "سلمى",
+   "firstNameAr": "سلمى",
+   "lastNameAr": "طلال",
+   "surname": "طلال",
+   "fullNameAr": "سلمى طلال",
+   "age": 21,
+   "specialty": "الرسم التشكيلي",
+   "cardNo": "IDR-W26-926534",
+   "identityVersion": 2,
+   "color": "#8a95e6",
+   "houseId": "house_8",
+   "keyId": "key_house_8",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "رسامة تأملية تبحث عن الضوء والتكوين وتجرّب أسلوباً جديداً في كل لوحة.",
+   "speechStyle": "تأملي دقيق الوصف",
+   "values": [
+    "الجمال",
+    "الصدق الفني",
+    "التجريب"
+   ],
+   "traits": {
+    "curiosity": 0.9,
+    "sociability": 0.5,
+    "energy": 0.5,
+    "discipline": 0.5,
+    "calm": 0.8,
+    "humor": 0.4
+   }
+  },
+  "routine": {
+   "wakeHour": 7,
+   "sleepHour": 23.5,
+   "weights": {
+    "home_chill": 0.6,
+    "home_cook_eat": 1,
+    "home_balcony": 1.5,
+    "home_wander": 0.8,
+    "stroll": 1.4,
+    "observe": 2,
+    "rest": 1.0,
+    "univ": 1.0,
+    "market": 1.0,
+    "stadium_play": 0.15,
+    "stadium_watch": 0.6,
+    "meet": 0.5
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_ألوان",
+    "topic": "ألوان",
+    "text": "الأزرق والبرتقالي يكمّلان بعضهما",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_ضوء",
+    "topic": "ضوء",
+    "text": "الظل جزء من اللوحة",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_تكوين",
+    "topic": "تكوين",
+    "text": "العين تتبع الخطوط القوية",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "drawing",
+    "name": "الرسم",
+    "level": 0.8
+   },
+   {
+    "id": "observation",
+    "name": "الملاحظة",
+    "level": 0.8
+   },
+   {
+    "id": "science",
+    "name": "العلوم",
+    "level": 0.4
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أرسم لوحة أصلية بأسلوب جديد",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أقيم معرضاً صغيراً",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "مرحباً، هل رأيت الضوء؟",
+    "أهلاً"
+   ],
+   "reply": [
+    "أهلاً، ما جديدك؟",
+    "مرحباً"
+   ],
+   "talk": {
+    "street": [
+     "الغيوم تتحرك كضربات فرشاة"
+    ],
+    "univ": [
+     "أدرس تاريخ الألوان"
+    ],
+    "market": [
+     "ألوان السوق مذهلة"
+    ],
+    "stadium": [
+     "حركة اللاعبين كرقصة"
+    ]
+   },
+   "farewell": [
+    "سأرسم هذا المشهد",
+    "حتى نلتقي"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ },
+ {
+  "schema": 1,
+  "id": "omar",
+  "identity": {
+   "name": "Omar",
+   "nameAr": "عمر",
+   "firstNameAr": "عمر",
+   "lastNameAr": "شادلي",
+   "surname": "شادلي",
+   "fullNameAr": "عمر شادلي",
+   "age": 20,
+   "specialty": "ريادة الأعمال",
+   "cardNo": "IDR-W26-370819",
+   "identityVersion": 2,
+   "color": "#c6674d",
+   "houseId": "house_9",
+   "keyId": "key_house_9",
+   "isOwnerRobot": false
+  },
+  "personality": {
+   "summary": "طموح ساخر يرى فرصة في كل مشكلة ويختبر الأفكار قبل أن يصدقها.",
+   "speechStyle": "مرح وعملي",
+   "values": [
+    "الفرصة",
+    "الصراحة",
+    "التسلية"
+   ],
+   "traits": {
+    "curiosity": 0.7,
+    "sociability": 0.7,
+    "energy": 0.7,
+    "discipline": 0.5,
+    "calm": 0.5,
+    "humor": 0.8
+   }
+  },
+  "routine": {
+   "wakeHour": 10,
+   "sleepHour": 1.5,
+   "weights": {
+    "home_chill": 1.2,
+    "home_cook_eat": 1.0,
+    "home_balcony": 1,
+    "home_wander": 0.8,
+    "stroll": 0.8,
+    "observe": 0.6,
+    "rest": 0.8,
+    "univ": 1.0,
+    "market": 2,
+    "stadium_play": 0.6,
+    "stadium_watch": 0.8,
+    "meet": 1.6
+   }
+  },
+  "memory": {
+   "source": "local",
+   "private": []
+  },
+  "knowledge": [
+   {
+    "id": "k_طلب",
+    "topic": "طلب",
+    "text": "الفكرة لا قيمة لها قبل أن يدفع أحد",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_لعبة",
+    "topic": "لعبة",
+    "text": "أصعب مرحلة هي الأولى دائماً",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   },
+   {
+    "id": "k_مخاطرة",
+    "topic": "مخاطرة",
+    "text": "اكتب افتراضاتك ثم اختبرها",
+    "public": true,
+    "from": "self",
+    "learnedAt": 0
+   }
+  ],
+  "experiences": [],
+  "skills": [
+   {
+    "id": "entrepreneurship",
+    "name": "ريادة الأعمال",
+    "level": 0.5
+   },
+   {
+    "id": "humor",
+    "name": "الدعابة",
+    "level": 0.6
+   },
+   {
+    "id": "negotiation",
+    "name": "التفاوض",
+    "level": 0.4
+   }
+  ],
+  "relations": {},
+  "goals": [
+   {
+    "id": "g0",
+    "text": "أن أحوّل فكرة إلى مشروع يختبره عملاء حقيقيون",
+    "progress": 0.0
+   },
+   {
+    "id": "g1",
+    "text": "أن أنهي لعبة بلا مساعدة",
+    "progress": 0.0
+   }
+  ],
+  "dialogue": {
+   "greet": [
+    "آه… أهلاً",
+    "صباح… أو مساء؟"
+   ],
+   "reply": [
+    "أهلاً",
+    "هاي"
+   ],
+   "talk": {
+    "street": [
+     "كل مشكلة هنا فرصة"
+    ],
+    "univ": [
+     "أبحث عن فكرة مشروع"
+    ],
+    "market": [
+     "أراقب ما يشتريه الناس"
+    ],
+    "stadium": [
+     "أفضّل المشاهدة"
+    ]
+   },
+   "farewell": [
+    "عندي اجتماع مع نفسي",
+    "سلام"
+   ]
+  },
+  "state": {
+   "mood": 0.6,
+   "needs": {
+    "energy": 0.8,
+    "hunger": 0.3,
+    "social": 0.6
+   },
+   "rng": 0,
+   "recent": [],
+   "activity": "idle"
+  },
+  "activityLog": [],
+  "growth": {
+   "xp": 0,
+   "level": 1,
+   "counters": {}
+  },
+  "meta": {
+   "createdAt": 0,
+   "updatedAt": 0
+  }
+ }
+]

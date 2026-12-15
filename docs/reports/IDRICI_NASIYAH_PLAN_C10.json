@@ -1,0 +1,169 @@
+{
+  "plan_version": 1,
+  "source": "IDRICI_NASIYAH_INVENTORY_C9.json (saved results, not re-scanned)",
+  "summary": {
+    "steps": 9,
+    "unmapped": 0
+  },
+  "steps": [
+    {
+      "order": 1,
+      "id": "release-publishing",
+      "title": "Repository workflow publishes GitHub Releases",
+      "gap": "missing: Repository workflow publishes GitHub Releases",
+      "priority_reason": "الخطورة: high — الأثر: If nothing creates releases, load-previous-code will report 'no stable release'. — يفتح 1 خطوة لاحقة",
+      "files_modify": [],
+      "files_create": [
+        ".github/workflows/release-android.yml"
+      ],
+      "expected_result": "Pushing a version tag publishes a non-draft, non-prerelease GitHub Release that carries the release APK (and its SHA-256 file).",
+      "success_test": "Push a test tag on a fork/branch repo; GET /releases shows draft=false, prerelease=false and the assets; the app's «حمّل كودي السابق» then finds it instead of reporting no stable release.",
+      "depends_on": [],
+      "open_questions": [
+        "Which tag pattern marks a stable release (e.g. v*.*.*)?",
+        "Should the zipball (source) or the APK asset be the thing «حمّل كودي السابق» saves?"
+      ],
+      "score": 37
+    },
+    {
+      "order": 2,
+      "id": "update-action",
+      "title": "«حدّثني لهذا الكود» performs an update",
+      "gap": "missing: «حدّثني لهذا الكود» performs an update",
+      "priority_reason": "الخطورة: high — الأثر: Half of the Nasiyah's purpose is only a notice. — يأتي بعد: release-publishing",
+      "files_modify": [
+        "frontend/lib/nasiyah/nasiyah_menu.dart"
+      ],
+      "files_create": [
+        "frontend/lib/nasiyah/update_flow.dart"
+      ],
+      "expected_result": "«حدّثني لهذا الكود» compares the installed version with the latest stable release and, if newer, runs the verified update flow with progress and clear success/failure messages.",
+      "success_test": "Widget tests with a fake flow: up to date, update available, failure, cancel; the placeholder notice no longer appears.",
+      "depends_on": [
+        "release-publishing"
+      ],
+      "open_questions": [],
+      "score": 32
+    },
+    {
+      "order": 3,
+      "id": "sg-cancel",
+      "title": "User can cancel a running download",
+      "gap": "missing: User can cancel a running download",
+      "priority_reason": "الخطورة: medium — الأثر: The progress dialog is non-dismissable with no cancel button.",
+      "files_modify": [
+        "frontend/lib/nasiyah/nasiyah_menu.dart",
+        "frontend/lib/nasiyah/code_release_downloader.dart"
+      ],
+      "files_create": [],
+      "expected_result": "The progress dialog has a cancel button that stops the download, deletes the temp file and reports cancellation.",
+      "success_test": "Widget test: cancel during progress closes the dialog and the loader reports cancelled; temp file is gone.",
+      "depends_on": [],
+      "open_questions": [],
+      "score": 22
+    },
+    {
+      "order": 4,
+      "id": "sg-ci-nasiyah-tests",
+      "title": "CI runs test/nasiyah",
+      "gap": "missing: CI runs test/nasiyah",
+      "priority_reason": "الخطورة: medium — الأثر: C7/C8 tests are not executed by the validation workflow (only backup, brain, saf).",
+      "files_modify": [],
+      "files_create": [
+        ".github/workflows/flutter-validation.yml"
+      ],
+      "expected_result": "The validation workflow runs flutter test test/nasiyah with its own log step.",
+      "success_test": "The workflow run shows the new step executing the Nasiyah tests; the C9 inventory reports sg-ci-nasiyah-tests as present.",
+      "depends_on": [],
+      "open_questions": [],
+      "score": 22
+    },
+    {
+      "order": 5,
+      "id": "sg-github-errors",
+      "title": "Handles GitHub rate limit / auth (403, 429, token)",
+      "gap": "missing: Handles GitHub rate limit / auth (403, 429, token)",
+      "priority_reason": "الخطورة: medium — الأثر: Unauthenticated API allows ~60 requests/hour; a private repo would look like 'no release' or a generic failure.",
+      "files_modify": [
+        "frontend/lib/nasiyah/code_release_downloader.dart"
+      ],
+      "files_create": [],
+      "expected_result": "Rate-limit (403/429) and not-found/private-repo responses produce distinct, clear messages instead of a generic failure.",
+      "success_test": "MockClient returning 403 with X-RateLimit-Remaining: 0, 429, 404: each yields its own message and no download.",
+      "depends_on": [],
+      "open_questions": [],
+      "score": 22
+    },
+    {
+      "order": 6,
+      "id": "sg-native-writer-test",
+      "title": "JVM test for the Kotlin SafFileWriter",
+      "gap": "missing: JVM test for the Kotlin SafFileWriter",
+      "priority_reason": "الخطورة: medium — الأثر: New native code has no test and was never compiled.",
+      "files_modify": [
+        "frontend/native/kotlin/com/idrici/ai/saf/SafFileWriter.kt"
+      ],
+      "files_create": [
+        "frontend/native/test/com/idrici/ai/saf/SafFileWriterTest.kt"
+      ],
+      "expected_result": "SafFileWriter has JVM tests for argument validation and the write/cleanup-on-failure paths.",
+      "success_test": "The android-native-tests workflow runs the new test and passes.",
+      "depends_on": [],
+      "open_questions": [
+        "The writer uses DocumentsContract statics directly; a small seam (like SafResolver) is needed to test it on the JVM."
+      ],
+      "score": 22
+    },
+    {
+      "order": 7,
+      "id": "sg-stream-timeout",
+      "title": "Idle timeout on the download stream",
+      "gap": "missing: Idle timeout on the download stream",
+      "priority_reason": "الخطورة: medium — الأثر: Only the initial response has a timeout; a stalled stream can hang the dialog forever.",
+      "files_modify": [
+        "frontend/lib/nasiyah/code_release_downloader.dart"
+      ],
+      "files_create": [],
+      "expected_result": "A stalled download stream fails with a timeout message instead of hanging.",
+      "success_test": "MockClient stream that stalls: the loader returns a failure within the idle limit.",
+      "depends_on": [],
+      "open_questions": [],
+      "score": 22
+    },
+    {
+      "order": 8,
+      "id": "sg-temp-dir",
+      "title": "Temp file in an app-private directory (path_provider)",
+      "gap": "missing: Temp file in an app-private directory (path_provider)",
+      "priority_reason": "الخطورة: medium — الأثر: Default is Directory.systemTemp; whether it is writable on Android devices is unverified.",
+      "files_modify": [
+        "frontend/lib/nasiyah/code_release_downloader.dart"
+      ],
+      "files_create": [],
+      "expected_result": "The temp file is created in the app-private temp directory from path_provider (already a dependency).",
+      "success_test": "Unit test with an injected directory still passes; on-device check that a download completes.",
+      "depends_on": [],
+      "open_questions": [],
+      "score": 22
+    },
+    {
+      "order": 9,
+      "id": "sg-free-space",
+      "title": "Checks free space before download",
+      "gap": "missing: Checks free space before download",
+      "priority_reason": "الخطورة: low — الأثر: Large downloads may fail late.",
+      "files_modify": [
+        "frontend/lib/nasiyah/code_release_downloader.dart"
+      ],
+      "files_create": [],
+      "expected_result": "The download is refused early with a clear message when free space is below the Content-Length.",
+      "success_test": "Injected free-space provider: enough / not enough.",
+      "depends_on": [],
+      "open_questions": [
+        "dart:io has no free-space API; needs a native method or plugin."
+      ],
+      "score": 12
+    }
+  ],
+  "unmapped": []
+}
