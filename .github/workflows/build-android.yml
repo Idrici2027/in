@@ -354,7 +354,25 @@ jobs:
         working-directory: frontend/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease -x :webview_flutter_android:lintVitalAnalyzeRelease
+          for attempt in 1 2 3 4; do
+            log_file="${RUNNER_TEMP}/gradle-build-attempt-${attempt}.log"
+            set +e
+            ./gradlew assembleRelease -x :webview_flutter_android:lintVitalAnalyzeRelease 2>&1 | tee "$log_file"
+            gradle_status=${PIPESTATUS[0]}
+            set -e
+
+            if [ "$gradle_status" -eq 0 ]; then
+              exit 0
+            fi
+
+            if ! grep -Eq 'Received status code 429|Too Many Requests' "$log_file" || [ "$attempt" -eq 4 ]; then
+              exit "$gradle_status"
+            fi
+
+            delay=$((attempt * 20))
+            echo "::warning::Maven Central returned HTTP 429; retrying Gradle build in ${delay}s (attempt $((attempt + 1))/4)."
+            sleep "$delay"
+          done
 
       - name: Verify Android SDK verification tools
         run: |
