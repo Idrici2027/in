@@ -32,7 +32,8 @@
     '#agp .msg{max-width:88%;padding:7px 10px;border-radius:13px;margin:4px 0;line-height:1.45;white-space:pre-wrap}#agp .msg.me{background:#2fb8a6;color:#04201c;margin-inline-start:auto}#agp .msg.ag{background:#26344a}' +
     '#agp .tag{display:inline-block;padding:1px 7px;border-radius:8px;font-size:10.5px;background:#26344a;margin-inline-end:4px}#agp .tag.w{background:#5b4a1d;color:#ffe08a}#agp .tag.g{background:#1d4a3c;color:#9ff0cf}' +
     '#agp .sc{font-size:22px;font-weight:800;text-align:center}#agp .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}' +
-    '#agm{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30;pointer-events:auto;padding:14px}#agm .box{background:#17233a;color:#e9f1fb;border-radius:16px;padding:14px;max-height:86%;overflow:auto;width:100%;max-width:420px;direction:rtl;font-size:13px}';
+    '#agm{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:30;pointer-events:auto;padding:14px}#agm .box{background:#17233a;color:#e9f1fb;border-radius:16px;padding:14px;max-height:86%;overflow:auto;width:100%;max-width:420px;direction:rtl;font-size:13px}' +
+    '@media(max-width:600px){#agp{position:fixed;inset:0;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);max-width:100vw;max-height:100vh;max-height:100dvh}#agp .bd{min-height:0;overscroll-behavior:contain}#agm{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}#agm .box{box-sizing:border-box;max-width:100%;max-height:100%;overscroll-behavior:contain}}';
 
   function h(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -137,7 +138,7 @@
 
     /* ------------------------------------------------------- الشاشة الرئيسية */
     function showList() {
-      screen('👥 سكان الحي', null, function (bd) {
+      screen('👥 سكان الحي', close, function (bd) {
         var w = W(); if (!w) { bd.appendChild(h('div', { class: 'card', text: 'العالم لم يُحمَّل بعد.' })); return; }
         var row = h('div', { class: 'row' }, [
           h('button', { class: 'b', text: '🎓 سجلات الجامعة', on: { click: showUniversity } }),
