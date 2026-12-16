@@ -4849,6 +4849,12 @@ class _HomeScreenState extends State<HomeScreen>
                 fit: StackFit.expand,
                 children: [
                   WorldView(controller: _world!),
+                  if (!_world!.agentsOpen)
+                    Positioned(
+                      top: 8,
+                      left: 8,
+                      child: _buildWorldFullscreenButton(expanded: true),
+                    ),
                   Positioned(
                     top: 8,
                     right: 8,
@@ -4874,6 +4880,14 @@ class _HomeScreenState extends State<HomeScreen>
                               ),
                               if (_worldMode && _world != null) ...[
                                 WorldView(controller: _world!),
+                                if (!_world!.agentsOpen)
+                                  Positioned(
+                                    top: 8,
+                                    left: 8,
+                                    child: _buildWorldFullscreenButton(
+                                      expanded: false,
+                                    ),
+                                  ),
                                 Positioned(
                                   top: 8,
                                   right: 8,
@@ -4911,6 +4925,37 @@ class _HomeScreenState extends State<HomeScreen>
               color: IdriciColors.onAccent,
               fontWeight: FontWeight.w800,
               fontSize: 13,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// زر ملء الشاشة جزء من واجهة Flutter المصغّرة، لا من محتوى WebView.
+  Widget _buildWorldFullscreenButton({required bool expanded}) {
+    final label = expanded
+        ? 'العودة إلى العرض المصغّر'
+        : 'تكبير العالم إلى ملء الشاشة';
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        label: label,
+        child: Material(
+          color: Colors.black.withOpacity(0.72),
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () => _world?.setExpanded(!expanded),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Icon(
+                expanded ? Icons.fullscreen_exit : Icons.fullscreen,
+                color: Colors.white,
+                size: 26,
+              ),
             ),
           ),
         ),

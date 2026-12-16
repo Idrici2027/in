@@ -59,6 +59,7 @@ class WorldController {
   bool _agentsOpen = false;
   bool _expandedBeforeAgents = false;
   bool _pendingOpenAgents = false;
+  bool get agentsOpen => _agentsOpen;
   WebViewController? _web;
   Timer? _loadTimeout;
   bool _disposed = false;
@@ -682,6 +683,12 @@ class WorldController {
     onExpandChanged?.call(v);
     // تغيّر التخطيط يعيد تركيب الـWebView: لا نوقف المحرك ولا نعيد إنشاء العالم، فقط نتأكد من استمرار الحلقة.
     if (_web != null && !_disposed) _kickResume();
+  }
+
+  /// يتحكم Flutter مباشرة بحجم معاينة العالم مع إبقاء WebView والمحرك نفسيهما.
+  void setExpanded(bool value) {
+    if (_disposed || expanded == value) return;
+    _setExpanded(value);
   }
 
   /// يفتح لوحة الوكلاء (يكبّر النافذة تلقائياً). إن لم يجهز العالم يُفتح عند جاهزيته.

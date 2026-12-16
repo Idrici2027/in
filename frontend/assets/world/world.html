@@ -27,10 +27,8 @@
   .btn{border:0;border-radius:14px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#e9f1fb;background:rgba(18,26,38,.78);backdrop-filter:blur(4px);font-family:inherit}
   .btn.on{background:#2fb8a6;color:#04201c}
   .btn.sq{width:34px;padding:7px 0;text-align:center;font-size:16px;line-height:1}
-  .fs-icon{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  @media(pointer:coarse){#bExp,#bCol{width:44px;height:44px;padding:0;display:grid;place-items:center}}
-  #clock{position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;color:#e9f1fb;background:rgba(18,26,38,.72);padding:6px 10px;border-radius:12px;pointer-events:none}
-  #zoom{left:8px;top:46px;flex-direction:column}
+  #clock{position:absolute;top:8px;left:60px;font-size:12px;font-weight:700;color:#e9f1fb;background:rgba(18,26,38,.72);padding:6px 10px;border-radius:12px;pointer-events:none}
+  #zoom{left:8px;top:56px;flex-direction:column}
   #score{display:none;position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(10,16,26,.86);color:#fff;border-radius:14px;padding:6px 12px;text-align:center;max-width:calc(100% - 150px);pointer-events:none;z-index:5}
   #score .ln{direction:ltr;display:flex;gap:10px;align-items:center;justify-content:center;font-size:13px}#score .ln b{font-size:20px;letter-spacing:1px}
   #score .tm{border-bottom:3px solid var(--c);padding:0 4px;font-weight:700}#score .clk{font-size:17px;font-weight:800;color:#ffd866}
@@ -59,8 +57,6 @@
   <div class="row" id="zoom">
     <button class="btn sq" id="bIn">＋</button>
     <button class="btn sq" id="bOut">－</button>
-    <button type="button" class="btn sq" id="bExp" title="تكبير العالم إلى ملء الشاشة" aria-label="تكبير العالم إلى ملء الشاشة"><svg class="fs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M21 16v4a1 1 0 0 1-1 1h-4M8 21H4a1 1 0 0 1-1-1v-4"/></svg></button>
-    <button type="button" class="btn sq" id="bCol" title="العودة للعرض المصغّر" aria-label="العودة للعرض المصغّر" style="display:none"><svg class="fs-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3v5H3M16 3v5h5M21 16h-5v5M8 21v-5H3"/></svg></button>
   </div>
   <div id="score"><div id="scT"></div><div id="scS"></div><div id="scP"></div><div id="scG"></div></div>
   <div id="card">
