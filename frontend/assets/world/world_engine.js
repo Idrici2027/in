@@ -886,7 +886,7 @@
     var inter = d.pending.inter; d.pending = null;
     if (!res.ok || !res.lines || res.lines.length < 2) { d.offlineUntil = this.clock.minutes + DLG.OFFLINE_BACKOFF; return false; }
     var a = this.byId[inter.a], b = this.byId[inter.b];
-    if (a.inter !== inter || inter.idx > 2) return false; // انتهى أو تقدّم كثيراً
+    if (a.inter !== inter || inter.idx >= inter.script.length) return false; // لا نضيف حواراً بعد عرض الوداع أو انتهاء اللقاء
     var rest = res.lines.slice(0, DLG.MAX_TURNS).map(function (l) { return [l.who === 'a' ? a : b, String(l.text).slice(0, 240), 'talk', 'server']; });
     inter.script = inter.script.slice(0, inter.idx).concat(rest, [[a, this._line(a, 'farewell', inter.ctx), 'farewell']]); inter.source = 'server';
     var self = this;
