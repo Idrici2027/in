@@ -482,8 +482,47 @@
       return true;
     }
 
+    function placeBubbles(items, cw, ch) {
+      function bound(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+      var placed = [], gap = 5, pad = 4;
+      items.sort(function (a, b) { return a.p.x - b.p.x; });
+      items.forEach(function (item) {
+        var el = item.el, width = el.offsetWidth || 150, height = el.offsetHeight || 28;
+        var maxLeft = Math.max(pad, cw - width - pad), maxTop = Math.max(pad, ch - height - pad);
+        var anchorBottom = item.p.y + item.dy, baseTop = anchorBottom - height;
+        var xs = [bound(item.p.x - width / 2, pad, maxLeft), pad, maxLeft];
+        var ys = [bound(baseTop, pad, maxTop)];
+        placed.forEach(function (r) {
+          xs.push(bound(r.left - width - gap, pad, maxLeft), bound(r.left + r.width + gap, pad, maxLeft));
+          ys.push(bound(r.top - height - gap, pad, maxTop), bound(r.bottom + gap, pad, maxTop));
+        });
+        for (var row = 1; row <= items.length; row++) ys.push(bound(baseTop - row * (height + gap), pad, maxTop));
+        var best = null, bestCost = Infinity;
+        xs.forEach(function (left) { ys.forEach(function (top) {
+          if (top > baseTop + 0.5) return;
+          var rect = { left: left, top: top, width: width, height: height, right: left + width, bottom: top + height };
+          var collision = placed.some(function (r) {
+            return rect.left < r.right + gap && rect.right + gap > r.left && rect.top < r.bottom + gap && rect.bottom + gap > r.top;
+          });
+          if (collision) return;
+          var cost = Math.abs(left + width / 2 - item.p.x) + Math.abs(top - baseTop) * 0.6;
+          if (cost < bestCost) { best = rect; bestCost = cost; }
+        }); });
+        if (!best) {
+          var fallbackTop = bound(baseTop, pad, maxTop), fallbackLeft = xs[0];
+          best = { left: fallbackLeft, top: fallbackTop, width: width, height: height, right: fallbackLeft + width, bottom: fallbackTop + height };
+        }
+        el.style.setProperty('--tail-x', Math.round(bound(item.p.x - best.left, 7, Math.max(7, width - 7))) + 'px');
+        el.style.setProperty('--tail-gap', Math.max(0, Math.round(anchorBottom - best.bottom)) + 'px');
+        el.style.transform = 'translate3d(' + Math.round(best.left + width / 2) + 'px,' + Math.round(best.bottom) + 'px,0) translate(-50%,-100%)';
+        el.style.display = 'block';
+        placed.push(best);
+      });
+    }
+
     function updateOverlay() {
       var cw = W / dpr, ch = Hh / dpr;
+      var visibleBubbles = [];
       var near = cam.dist < 46;
       L.houses.forEach(function (h) {
         var e = els.houses[h.id];
@@ -515,7 +554,10 @@
             if (bub.kind !== 'thinking') { var tg = doc.createElement('i'); tg.textContent = bub.kind === 'ai' ? '✦' : '⚙'; be.appendChild(tg); }
           }
           var fade = bub.kind === 'thinking' ? 1 : Math.min(1, bub.ttl / 0.6);
-          if (place(be, head, 0, -(n && n.style.display !== 'none' ? 24 : 6))) be.style.opacity = String(fade);
+          if (head && head.x >= -80 && head.x <= cw + 80 && head.y >= -60 && head.y <= ch + 60) {
+            be.style.display = 'block'; be.style.opacity = String(fade);
+            visibleBubbles.push({ el: be, p: head, dy: -(n && n.style.display !== 'none' ? 24 : 6) });
+          } else be.style.display = 'none';
         } else if (be) { be.style.display = 'none'; be._seq = -1; }
         // شارة النشاط
         var ic = r.summoned || r.inter || bub ? '' : (L.ACT_ICON[r.curAct] || '');
@@ -526,6 +568,7 @@
           place(bd, head, 0, -(n && n.style.display !== 'none' ? 24 : 4));
         } else if (bd) bd.style.display = 'none';
       });
+      placeBubbles(visibleBubbles, cw, ch);
     }
 
     function makeFrame(gen) {
