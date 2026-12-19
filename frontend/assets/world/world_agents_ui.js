@@ -156,7 +156,7 @@
           clear(mb); var mv = w.matchView();
           if (mv && mv.teams) mb.appendChild(h('div', { text: '⚽ مباراة جارية #' + mv.no + ' — ' + mv.teams[0].name + ' ' + mv.teams[0].score + ' : ' + mv.teams[1].score + ' ' + mv.teams[1].name + ' (' + mv.clock + ')' }));
           else if (mv) mb.appendChild(h('div', { text: '⚽ الوكلاء يتجهون إلى الملعب (' + mv.ready + '/10)…' }));
-          else mb.appendChild(h('div', { class: 'row' }, [h('span', { text: 'المباراة القادمة تُجدول يومياً ٣ عصراً.' }), h('button', { class: 'b', text: 'ابدأ مباراة الآن', on: { click: function () { var r = w.startMatch({ trigger: 'manual' }); if (!r.ok) showModal([h('div', { text: r.reason === 'closed' ? 'الملعب مغلق الآن (10 صباحاً – 10 مساءً).' : 'هناك مباراة قائمة.' }), h('button', { class: 'b', text: 'حسناً', on: { click: hideModal } })]); else paintMatch(); } } })]));
+          else mb.appendChild(h('div', { class: 'row' }, [h('span', { text: 'المباراة القادمة تُجدول مرة واحدة كل أسبوع عند الساعة ٢:٤٥ عصراً.' }), h('button', { class: 'b', text: 'ابدأ مباراة الآن', on: { click: function () { var r = w.startMatch({ trigger: 'manual' }); if (!r.ok) showModal([h('div', { text: r.reason === 'closed' ? 'الملعب مغلق الآن (10 صباحاً – 10 مساءً).' : 'هناك مباراة قائمة.' }), h('button', { class: 'b', text: 'حسناً', on: { click: hideModal } })]); else paintMatch(); } } })]));
         }
         paintMatch();
         w.robots.forEach(function (r) {
@@ -363,7 +363,7 @@
         var tbl = h('div', { class: 'card' }, [h('b', { text: 'مهارة كرة القدم لكل وكيل (تتطور بالتدريب والمباريات)' })]);
         w.robots.slice().sort(function (a, b) { return Mind.skill(b.rec, 'football').level - Mind.skill(a.rec, 'football').level; }).forEach(function (r) { var S = r.rec.sport.stats; tbl.appendChild(h('div', { style: 'margin-top:5px' }, [h('div', { text: r.rec.identity.nameAr + ' — ' + Math.round(Mind.skill(r.rec, 'football').level * 100) + '٪ · ' + S.played + ' مباراة · ' + S.goals + ' هدف' }), bar(Mind.skill(r.rec, 'football').level)])); });
         bd.appendChild(tbl);
-        if (!ms.length) bd.appendChild(h('div', { class: 'card', text: 'لم تُلعب مباريات بعد. تُجدول مباراة يومياً وتستطيع بدء واحدة من قائمة الوكلاء.' }));
+        if (!ms.length) bd.appendChild(h('div', { class: 'card', text: 'لم تُلعب مباريات بعد. تُجدول مباراة مرة واحدة كل أسبوع، ويمكنك بدء مباراة يدوياً من قائمة الوكلاء.' }));
         ms.slice().reverse().forEach(function (m) { bd.appendChild(h('button', { class: 'it', on: { click: function () { matchDetail(m); } } }, [h('div', { text: '#' + m.no + ' — ' + m.teams[0].name + ' ' + m.score[0] + ' : ' + m.score[1] + ' ' + m.teams[1].name }), h('small', { text: dayTime(m.t) + ' · ' + (m.winner ? 'الفائز: ' + m.winner : 'تعادل') })])); });
       });
     }

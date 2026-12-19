@@ -98,6 +98,7 @@ ok(Math.abs(a.clockDelta - (a.tEnd * 1.2)) < 3, 'ساعة العالم لم تت
   ok(Math.abs(e1 - 10) < 0.3 && e2 === e1 && Math.abs(e3 - 20) < 0.5, 'الإيقاف المؤقت يجمّد العدّاد والاستئناف يكمل من حيث توقف'); }
 const uiSrc = fs.readFileSync(path.join(ASSET, 'world_agents_ui.js'), 'utf8');
 ok(/function durLabel/.test(uiSrc) && /n === 1 \? 'دقيقة'/.test(uiSrc) && /durLabel\(m\.duration\)/.test(uiSrc), 'الواجهة تعرض مدة 60 ثانية بصيغة «دقيقة»');
+ok(uiSrc.includes('مرة واحدة كل أسبوع') && !/تُجدول(?: مباراة)? يومياً/.test(uiSrc), 'واجهة الملعب تصف الجدولة مرة أسبوعياً ولا تعرض عبارة يومياً');
 ok(!/duration:\s*300/.test(fs.readFileSync(path.join(ASSET, 'world_engine.js'), 'utf8')), 'لا قيمة 300 ثانية متبقية في المحرك');
 
 
