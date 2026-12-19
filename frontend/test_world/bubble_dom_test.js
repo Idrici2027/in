@@ -43,6 +43,13 @@ const probe = `<script>
     check('both messages are rendered as visible DOM text',!!first&&!!second&&first.textContent.indexOf('initial message')>=0&&second.textContent.indexOf('initial message')>=0&&visible(first)&&visible(second));
     check('both complete bubble boxes remain within the clipped world viewport',!!first&&!!second&&within(first,overlayBox)&&within(second,overlayBox));
     check('simultaneous agent bubbles do not overlap',!!first&&!!second&&disjoint(first,second));
+    var clock=document.getElementById('clock'),score=document.getElementById('score'),savedTransform=first.style.transform,clockBox=rect(clock);
+    var overlapLeft=clockBox.left+2,overlapTop=clockBox.top+2;
+    first.style.transform='translate3d('+(overlapLeft-overlayBox.left+first.offsetWidth/2)+'px,'+(overlapTop-overlayBox.top+first.offsetHeight)+'px,0) translate(-50%,-100%)';
+    var overlapBubble=rect(first),bubbleZ=parseInt(getComputedStyle(first).zIndex,10),clockZ=parseInt(getComputedStyle(clock).zIndex,10)||0,scoreZ=parseInt(getComputedStyle(score).zIndex,10)||0;
+    var intersectsClock=overlapBubble.left<clockBox.right&&overlapBubble.right>clockBox.left&&overlapBubble.top<clockBox.bottom&&overlapBubble.bottom>clockBox.top;
+    check('speech bubble stacking is above overlapping HUD controls and score',intersectsClock&&bubbleZ>clockZ&&bubbleZ>scoreZ,'bubble z='+bubbleZ+', clock z='+clockZ+', score z='+scoreZ);
+    first.style.transform=savedTransform;
     var retained=first;
     world._say(pair[0],'Acceptance '+pair[0].id+' updated server reply','ai',10);
     tick(1); first=findBubble(pair[0].id);
@@ -68,6 +75,12 @@ const probe = `<script>
     world.robots.forEach(function(r){r.inter=null;r.summoned=null;});
     pair[0].bubble.ttl=0.01;world.update=function(dt){originalUpdate.call(world,Math.min(dt,0.05));};tick(1);world.update=function(){};first=findBubble(pair[0].id);
     check('bubble is removed from display after engine TTL expires',!pair[0].bubble&&!!first&&first.style.display==='none');
+    app.follow('nemo');tick(8);app.nemoCall();tick(2);
+    var thinkingDom=Array.prototype.slice.call(document.querySelectorAll('#overlay .bubble.thinking')).filter(function(e){return e.textContent==='…';})[0]||null;
+    check('real nemoCall creates a visible thinking bubble in the world DOM',!!thinkingDom&&visible(thinkingDom),'found='+(!!thinkingDom));
+    app.nemoReply('Acceptance Nemo live chat reply');tick(2);
+    var replyDom=Array.prototype.slice.call(document.querySelectorAll('#overlay .bubble.ai')).filter(function(e){return e.textContent.indexOf('Acceptance Nemo live chat reply')>=0;})[0]||null;
+    check('real nemoReply replaces the thinking state with visible reply text in the DOM',!!replyDom&&visible(replyDom),'found='+(!!replyDom));
   }catch(e){check('browser acceptance script completed without exception',false,String(e&&e.stack||e));}
   finish();
 })();

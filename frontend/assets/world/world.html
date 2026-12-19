@@ -13,7 +13,7 @@
   .tag.place{background:rgba(27,36,51,.82);font-size:12px;border-color:#fff3}
   .tag.shop{background:rgba(255,248,230,.92);color:#3a2a10;font-size:10px;padding:1px 6px;border-color:#0002}
   .tag.name{font-size:10.5px;padding:1px 6px;background:var(--c,#2fb8a6);border-color:#fff8;color:#10202a}
-  .bubble{--tail-color:#fff;position:absolute;left:0;top:0;max-width:min(190px,calc(100% - 32px));white-space:normal;text-align:center;font-size:12.5px;line-height:1.35;padding:6px 10px;border-radius:14px;background:#fff;color:#1b2433;box-shadow:0 3px 10px #0005;will-change:transform,opacity;display:none}
+  .bubble{--tail-color:#fff;position:absolute;left:0;top:0;z-index:6;max-width:min(190px,calc(100% - 32px));white-space:normal;text-align:center;font-size:12.5px;line-height:1.35;padding:6px 10px;border-radius:14px;background:#fff;color:#1b2433;box-shadow:0 3px 10px #0005;will-change:transform,opacity;display:none}
   .bubble:before{content:"";position:absolute;left:var(--tail-x,50%);bottom:calc(0px - var(--tail-gap,0px));width:2px;height:var(--tail-gap,0px);margin-left:-1px;background:var(--tail-color)}
   .bubble:after{content:"";position:absolute;left:var(--tail-x,50%);bottom:calc(-6px - var(--tail-gap,0px));margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--tail-color)}
   .bubble i{font-style:normal;font-size:9px;opacity:.55;margin-inline-start:5px}
