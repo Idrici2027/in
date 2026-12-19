@@ -4,7 +4,7 @@
  *   Mind    : عقل الوكيل (تسجيل/تمييز/استرجاع/إجابة/إدارة) فوق سجله هو فقط.
  *   Uni     : الجامعة (منهج، دروس، اختبارات، ترقّي، سجلات).
  *   Market  : السوق (محلات، مخزون، شراء، ميزانية، سجلات).
- *   Match   : مباراة 5×5 مدتها دقيقتان (120 ثانية) فعليتان (محاكاة + سجلات).
+ *   Match   : مباراة 5×5 مدتها دقيقة واحدة (60 ثانية) فعلية (محاكاة + سجلات).
  *   Society : سجلات المجتمع المشتركة + ترقية سجلات الوكلاء القديمة.
  *
  * صدق مهم: لا شيء هنا يدرّب أوزان نموذج عصبي. "التعلم" = تسجيل ذكريات ومعارف
@@ -635,7 +635,7 @@
   var TEAM_COLORS = [['#d9382e', 'الأحمر'], ['#2a62c9', 'الأزرق'], ['#f2c230', 'الأصفر'], ['#2fa84f', 'الأخضر'], ['#8e44ad', 'البنفسجي'], ['#f08a24', 'البرتقالي'], ['#f2f2f2', 'الأبيض'], ['#2b2b2b', 'الأسود']];
 
   /* مدة المباراة بالثواني الحقيقية (زمن المحاكاة dt لا ساعة العالم الافتراضية ولا معدل الإطار). */
-  var MATCH_SECONDS = 120;
+  var MATCH_SECONDS = 60;
 
   function MatchSim(o) {
     var P = this.pitch = o.pitch || { x0: 18, x1: 36, z0: 28.5, z1: 40 };
@@ -907,7 +907,9 @@
       s = s && typeof s === 'object' ? s : {};
       s.v = 1; s.matches = s.matches || []; s.univLog = s.univLog || []; s.marketLog = s.marketLog || []; s.lessons = s.lessons || {};
       s.nextMatchNo = Math.max(s.nextMatchNo || 1, s.matches.length ? s.matches[s.matches.length - 1].no + 1 : 1);
-      s.lastScheduledDay = s.lastScheduledDay == null ? -1 : s.lastScheduledDay; s.abortedMatches = s.abortedMatches || 0;
+      s.lastScheduledDay = s.lastScheduledDay == null ? -1 : s.lastScheduledDay;
+      s.lastScheduledWeek = s.lastScheduledWeek == null ? (s.lastScheduledDay < 0 ? -1 : Math.floor(s.lastScheduledDay / 7)) : s.lastScheduledWeek;
+      s.abortedMatches = s.abortedMatches || 0;
       Market.init(s);
       return s;
     },

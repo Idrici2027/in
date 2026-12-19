@@ -1048,11 +1048,11 @@
     this._emit('shop', { id: r.id, result: out.type, shop: st.shopId });
   };
   World.prototype._societyTick = function (dt) {
-    var day = this.dayNumber(), hr = Math.floor(this.clock.minutes / 60), self = this;
+    var day = this.dayNumber(), week = Math.floor(day / 7), hr = Math.floor(this.clock.minutes / 60), self = this;
     if (day !== this.dayState.lastDay) { this.dayState.lastDay = day; Soc.Market.daily(this, this.society, day); this.societyDirty = true; this.markAllDirty(); }
     if (hr !== this.dayState.lastHour) { this.dayState.lastHour = hr; this.robots.forEach(function (r) { Soc.Society.updateGoals(self, self.society, r.rec); }); Econ.payrollTick(this).forEach(function (id) { self.dirty[id] = true; }); }
-    if (!this.match && this.hour() >= this.matchHour && this.hour() < 20 && this.society.lastScheduledDay < day && this._open('stadium', 0.5)) {
-      this.society.lastScheduledDay = day; this.societyDirty = true; this.startMatch({ trigger: 'schedule' });
+    if (!this.match && this.hour() >= this.matchHour && this.hour() < 20 && this.society.lastScheduledWeek < week && this._open('stadium', 0.5)) {
+      this.society.lastScheduledWeek = week; this.society.lastScheduledDay = day; this.societyDirty = true; this.startMatch({ trigger: 'schedule' });
     }
     if (this.match) this._matchUpdate(dt);
   };

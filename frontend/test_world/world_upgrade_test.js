@@ -80,16 +80,16 @@ let intrusions = 0; // لا دخول لمنزل غير مملوك
 w2.robots.forEach(r => E.layout.houses.forEach(h => { if (h.lockId !== r.rec.identity.keyId && E.pointInRect(r.x, r.z, h.rect, 0.05)) intrusions++; }));
 ok(intrusions === 0, 'لا يدخل وكيل منزلاً لا يملكه بعد ترقية السجل');
 
-// ---------------------------------------------------------------- 3) مدة المباراة 120 ثانية
+// ---------------------------------------------------------------- 3) مدة المباراة 60 ثانية
 console.log('# المباراة');
-ok(Soc.Match.DURATION === 120, 'ثابت مدة المباراة 120 ثانية');
+ok(Soc.Match.DURATION === 60, 'ثابت مدة المباراة 60 ثانية');
 function runMatch(dt) { const w = new E.World(clone(seed), { minutesPerSecond: 1.2, startMinutes: 15 * 60 }); const m0 = w.clock.minutes; w.startMatch({ trigger: 'manual' });
   let t = 0, kick = null, end = null;
   while (t < 600 && end === null) { w.update(dt); t += dt; const mm = w.match; if (mm && mm.sim && kick === null && mm.sim.setup <= 0 && mm.phase === 'play') kick = t; if (mm && mm.sim && mm.sim.finished && end === null) end = t; }
   return { w, kick, end, dur: kick !== null && end !== null ? end - kick : null, rec: w.society.matches.slice(-1)[0], clockDelta: w.clock.minutes - m0, tEnd: end }; }
 const a = runMatch(0.05), b = runMatch(1 / 60), c = runMatch(0.25);
-ok(a.rec && a.rec.duration === 120 && b.rec.duration === 120 && c.rec.duration === 120, 'سجل المباراة يحمل المدة 120 ثانية');
-ok([a, b, c].every(x => x.dur !== null && Math.abs(x.dur - 120) < 1.0), 'المباراة تنتهي بعد 120 ثانية فعلية (' + [a, b, c].map(x => x.dur && x.dur.toFixed(2)).join(' / ') + ') بصرف النظر عن معدل الإطار');
+ok(a.rec && a.rec.duration === 60 && b.rec.duration === 60 && c.rec.duration === 60, 'سجل المباراة يحمل المدة 60 ثانية');
+ok([a, b, c].every(x => x.dur !== null && Math.abs(x.dur - 60) < 1.0), 'المباراة تنتهي بعد 60 ثانية فعلية (' + [a, b, c].map(x => x.dur && x.dur.toFixed(2)).join(' / ') + ') بصرف النظر عن معدل الإطار');
 ok(a.w.society.matches.length === 1 && a.rec.score && a.rec.score.length === 2 && a.w.society.matchInProgress === null, 'تُسجَّل النتيجة عند النهاية ولا تبقى مباراة قيد التنفيذ');
 ok(Math.abs(a.clockDelta - (a.tEnd * 1.2)) < 3, 'ساعة العالم لم تتأثر بمدة المباراة (تسير بمعدلها المعتاد 1.2 د/ث)');
 // إيقاف مؤقت/استئناف: عدم استدعاء update لا يستهلك وقت المباراة
@@ -97,7 +97,7 @@ ok(Math.abs(a.clockDelta - (a.tEnd * 1.2)) < 3, 'ساعة العالم لم تت
   for (let i = 0; i < 100; i++) w.update(0.1); const e1 = w.match.sim.elapsed; /* إيقاف: لا تحديثات إطلاقاً */ const e2 = w.match.sim.elapsed; for (let i = 0; i < 100; i++) w.update(0.1); const e3 = w.match.sim.elapsed;
   ok(Math.abs(e1 - 10) < 0.3 && e2 === e1 && Math.abs(e3 - 20) < 0.5, 'الإيقاف المؤقت يجمّد العدّاد والاستئناف يكمل من حيث توقف'); }
 const uiSrc = fs.readFileSync(path.join(ASSET, 'world_agents_ui.js'), 'utf8');
-ok(/function durLabel/.test(uiSrc) && !/duration \/ 60\) \+ ' دقائق'/.test(uiSrc), 'الواجهة تعرض «دقيقتان» لا «5 دقائق»');
+ok(/function durLabel/.test(uiSrc) && /n === 1 \? 'دقيقة'/.test(uiSrc) && /durLabel\(m\.duration\)/.test(uiSrc), 'الواجهة تعرض مدة 60 ثانية بصيغة «دقيقة»');
 ok(!/duration:\s*300/.test(fs.readFileSync(path.join(ASSET, 'world_engine.js'), 'utf8')), 'لا قيمة 300 ثانية متبقية في المحرك');
 
 

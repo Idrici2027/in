@@ -6,6 +6,19 @@ const seed = JSON.parse(fs.readFileSync(path.join(dir, 'robots_seed.json'), 'utf
 let pass = 0, fail = 0;
 function ok(c, m) { if (c) { pass++; console.log('  ok  -', m); } else { fail++; console.log('  FAIL-', m); } }
 
+{
+  const weekly = new E.World(JSON.parse(JSON.stringify(seed)), { startMinutes: 15 * 60 });
+  const scheduledDays = [];
+  weekly.startMatch = function () { scheduledDays.push(weekly.dayNumber()); return { ok: true }; };
+  [0, 1, 6, 7, 8, 13, 14].forEach(day => { weekly.clock.minutes = day * 1440 + 15 * 60; weekly._societyTick(0); });
+  ok(scheduledDays.join(',') === '0,7,14', 'تُجدول مباراة واحدة فقط كل سبعة أيام: ' + scheduledDays.join(', '));
+  const legacy = new E.World(JSON.parse(JSON.stringify(seed)), { startMinutes: 6 * 1440 + 15 * 60, society: { lastScheduledDay: 6 } });
+  const legacyDays = [];
+  legacy.startMatch = function () { legacyDays.push(legacy.dayNumber()); return { ok: true }; };
+  legacy._societyTick(0); legacy.clock.minutes = 7 * 1440 + 15 * 60; legacy._societyTick(0);
+  ok(legacyDays.join(',') === '7', 'ترحيل سجل اليوم القديم يمنع مباراة إضافية في الأسبوع نفسه');
+}
+
 const w = new E.World(JSON.parse(JSON.stringify(seed)), { minutesPerSecond: 1.2 });
 const evs = []; w.on(e => { if (['match_call', 'match_start', 'goal', 'match_end', 'match_released', 'study', 'shop'].includes(e.type)) evs.push(e); });
 let trespass = 0, sawClock = new Set(), sawGather = false, userCallDuringMatch = null, maxBadNaN = 0, sawFlash = false;
@@ -17,7 +30,7 @@ for (let i = 0; i < steps; i++) {
     if (mv.phase === 'gather') sawGather = true;
     if (mv.clock) sawClock.add(mv.clock);
     if (mv.flash) sawFlash = true;
-    if (mv.phase === 'play' && userCallDuringMatch === null && mv.clock < '04:30') userCallDuringMatch = w.userCall('nemo', 0, 0);
+    if (mv.phase === 'play' && userCallDuringMatch === null && mv.clock < '00:50') userCallDuringMatch = w.userCall('nemo', 0, 0);
   }
   for (const r of w.robots) {
     if (!isFinite(r.x) || !isFinite(r.z)) maxBadNaN++;
@@ -27,12 +40,12 @@ for (let i = 0; i < steps; i++) {
 const soc = w.society, ms = soc.matches;
 console.log('   matches:', ms.length, 'univLog:', soc.univLog.length, 'marketLog:', soc.marketLog.length, 'aborted:', soc.abortedMatches);
 ok(maxBadNaN === 0 && trespass === 0, 'لا NaN ولا تعدٍّ على المنازل أثناء المجتمع');
-ok(ms.length >= 2, 'جرت مباريات مجدولة يومياً: ' + ms.length);
+ok(ms.length === 1, 'مباراة مجدولة واحدة خلال الأيام الثلاثة الأولى من الأسبوع: ' + ms.length);
 ok(evs.some(e => e.type === 'match_call') && sawGather, 'مرحلة الاستدعاء إلى الملعب');
-ok(ms.every(m => m.teams[0].players.length === 5 && m.teams[1].players.length === 5 && m.duration === 120), 'كل مباراة 5×5 ومدتها 120 ثانية (دقيقتان)');
+ok(ms.every(m => m.teams[0].players.length === 5 && m.teams[1].players.length === 5 && m.duration === 60), 'كل مباراة 5×5 ومدتها 60 ثانية (دقيقة واحدة)');
 ok(ms.every(m => m.teams[0].color !== m.teams[1].color), 'لون مختلف لكل فريق');
 ok(ms.length < 2 || JSON.stringify(ms[0].teams.map(t => t.name + t.players.map(p => p.id).join())) !== JSON.stringify(ms[1].teams.map(t => t.name + t.players.map(p => p.id).join())), 'تشكيل الفرق/الألوان يتغير بين المباريات');
-ok(sawClock.has('02:00') || sawClock.has('01:59'), 'العداد يبدأ من 02:00 (120 ثانية)'); ok(sawClock.has('00:00'), 'العداد ينتهي عند 00:00');
+ok(sawClock.has('01:00') || sawClock.has('00:59'), 'العداد يبدأ من 01:00 (60 ثانية)'); ok(sawClock.has('00:00'), 'العداد ينتهي عند 00:00');
 ok(ms.every(m => m.score.length === 2 && ['A', 'B', 'D'].includes(m.result)), 'نتيجة نهائية (فوز أو تعادل) لكل مباراة');
 ok(ms.every(m => m.score[0] + m.score[1] === m.events.filter(e => e.type === 'goal').length), 'عدد الأحداث = مجموع الأهداف');
 ok(evs.filter(e => e.type === 'goal').length === ms.reduce((a, m) => a + m.score[0] + m.score[1], 0), 'كل أهداف السجلات النهائية بُثّت كأحداث');
