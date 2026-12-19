@@ -9,6 +9,10 @@ function ok(c, m) { if (c) { pass++; console.log('  ok  -', m); } else { fail++;
 
 // ---- math
 const M = R.math, cam = new R.Camera();
+const noonLight = R.lightingProfile(12), nightLight = R.lightingProfile(0), duskLight = R.lightingProfile(18);
+ok(noonLight.ambient[0] > nightLight.ambient[0], 'daylight ambient is brighter than night ambient');
+ok(duskLight.sun[0] / duskLight.sun[2] > noonLight.sun[0] / noonLight.sun[2], 'sunlight warms at dusk');
+ok(JSON.stringify(R.lightingProfile(24)) === JSON.stringify(nightLight), 'lighting profile wraps at midnight');
 const asp = 1.2, W = 360, H = 300;
 const vp = cam.matrix(asp);
 const c = M.project(vp, cam.tx, 0, cam.tz, W, H);
