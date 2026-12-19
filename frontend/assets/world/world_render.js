@@ -54,6 +54,20 @@
   function hex(c) { return [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255]; }
   function hexStr(s) { var n = parseInt(String(s).replace('#', ''), 16); return hex(isNaN(n) ? 0x4f9fd9 : n); }
 
+  // One compact time-of-day profile shared by sky haze and directional lighting.
+  function lightingProfile(hour) {
+    var h = ((Number(hour) || 0) % 24 + 24) % 24;
+    var daylight = Math.max(0, Math.sin((h - 6) / 12 * Math.PI));
+    var dawn = Math.exp(-Math.pow((h - 6.5) / 1.8, 2));
+    var dusk = Math.exp(-Math.pow((h - 18) / 2.0, 2));
+    var warm = Math.max(dawn, dusk);
+    return {
+      ambient: [0.17 + 0.37 * daylight + 0.04 * warm, 0.20 + 0.35 * daylight + 0.02 * warm, 0.31 + 0.26 * daylight - 0.06 * warm],
+      sun: [0.17 + 0.43 * daylight + 0.18 * warm, 0.20 + 0.41 * daylight + 0.06 * warm, 0.32 + 0.27 * daylight - 0.16 * warm],
+      sky: [0.09 + 0.45 * daylight + 0.20 * warm, 0.13 + 0.48 * daylight + 0.08 * warm, 0.24 + 0.48 * daylight - 0.09 * warm]
+    };
+  }
+
   /* --------------------------------------------------------------- camera */
   var FOV = 50 * Math.PI / 180;
   function Camera() {
@@ -166,17 +180,33 @@
     }
     var prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER,
-      'attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;uniform mat4 uVP;uniform mat4 uM;varying vec3 vN;varying vec3 vC;varying float vH;' +
-      'void main(){vec4 wp=uM*vec4(aPos,1.0);vN=mat3(uM)*aNor;vC=aCol;vH=wp.y;gl_Position=uVP*wp;}'));
+      'attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;uniform mat4 uVP;uniform mat4 uM;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vH;' +
+      'void main(){vec4 wp=uM*vec4(aPos,1.0);vN=mat3(uM)*aNor;vC=aCol;vW=wp.xyz;vH=wp.y;gl_Position=uVP*wp;}'));
     gl.attachShader(prog, sh(gl.FRAGMENT_SHADER,
-      'precision mediump float;varying vec3 vN;varying vec3 vC;varying float vH;uniform vec3 uLD;uniform vec3 uLC;uniform vec3 uAmb;uniform float uAlpha;' +
-      'void main(){vec3 n=normalize(vN);float d=max(dot(n,uLD),0.0);vec3 l=uAmb+uLC*d;vec3 c=vC*l*(0.92+0.08*clamp(vH*0.4,0.0,1.0));gl_FragColor=vec4(c,uAlpha);}'));
+      'precision mediump float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vH;uniform vec3 uLD;uniform vec3 uLC;uniform vec3 uAmb;uniform vec3 uEye;uniform vec3 uFog;uniform float uAlpha;' +
+      'float hash2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
+      'void main(){vec3 n=normalize(vN);float d=max(dot(n,uLD),0.0);vec3 albedo=vC;' +
+      'float grain=hash2(floor(vW.xz*7.0));float broad=hash2(floor(vW.xz*1.3));' +
+      'float road=1.0-smoothstep(0.10,0.28,length(vC-vec3(0.23,0.25,0.29)));' +
+      'float paving=1.0-smoothstep(0.10,0.25,length(vC-vec3(0.77,0.78,0.80)));' +
+      'float green=step(0.10,vC.g-vC.r)*step(0.02,vC.g-vC.b);' +
+      'float horizontal=1.0-smoothstep(0.72,0.94,abs(n.y));' +
+      'albedo*=1.0+road*((grain-0.5)*0.14+(broad-0.5)*0.08);' +
+      'albedo*=1.0+green*((grain-0.5)*0.15+(broad-0.5)*0.12);' +
+      'vec2 tile=abs(fract(vW.xz*1.35)-0.5);float seam=1.0-smoothstep(0.455,0.49,max(tile.x,tile.y));' +
+      'albedo*=1.0-paving*horizontal*seam*0.16;' +
+      'albedo*=1.0+(1.0-road)*(1.0-paving)*(1.0-green)*(grain-0.5)*0.035;' +
+      'vec3 lit=albedo*(uAmb+uLC*d)*(0.91+0.09*clamp(vH*0.35,0.0,1.0));' +
+      'float glass=step(0.34,vC.b-vC.r)*step(0.42,vC.b);vec3 viewDir=normalize(uEye-vW);' +
+      'float spec=pow(max(dot(reflect(-normalize(uLD),n),viewDir),0.0),18.0);lit+=uLC*spec*glass*0.16;' +
+      'float fog=clamp((length(uEye-vW)-52.0)/88.0,0.0,0.48);lit=mix(lit,uFog,fog);gl_FragColor=vec4(lit,uAlpha);}'));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
     var aPos = gl.getAttribLocation(prog, 'aPos'), aNor = gl.getAttribLocation(prog, 'aNor'), aCol = gl.getAttribLocation(prog, 'aCol');
     var uVP = gl.getUniformLocation(prog, 'uVP'), uM = gl.getUniformLocation(prog, 'uM'), uLD = gl.getUniformLocation(prog, 'uLD'),
-      uLC = gl.getUniformLocation(prog, 'uLC'), uAmb = gl.getUniformLocation(prog, 'uAmb'), uAlpha = gl.getUniformLocation(prog, 'uAlpha');
+      uLC = gl.getUniformLocation(prog, 'uLC'), uAmb = gl.getUniformLocation(prog, 'uAmb'), uEye = gl.getUniformLocation(prog, 'uEye'),
+      uFog = gl.getUniformLocation(prog, 'uFog'), uAlpha = gl.getUniformLocation(prog, 'uAlpha');
 
     function buf(data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
     var staticData = buildStatic(L.boxes), staticBuf = buf(staticData), staticCount = staticData.length / 9;
@@ -372,13 +402,11 @@
     }
 
     function lighting() {
-      var h = world ? world.hour() : 12;
-      var s = Math.max(0, Math.sin((h - 6) / 12 * Math.PI));
-      var amb = [0.30 + 0.34 * s, 0.33 + 0.31 * s, 0.46 + 0.14 * s];
-      var lc = [0.16 + 0.44 * s, 0.17 + 0.42 * s, 0.26 + 0.28 * s];
-      gl.uniform3f(uAmb, amb[0], amb[1], amb[2]); gl.uniform3f(uLC, lc[0], lc[1], lc[2]);
+      var p = lightingProfile(world ? world.hour() : 12);
+      gl.uniform3f(uAmb, p.ambient[0], p.ambient[1], p.ambient[2]); gl.uniform3f(uLC, p.sun[0], p.sun[1], p.sun[2]);
       gl.uniform3f(uLD, 0.42, 0.86, 0.3);
-      gl.clearColor(0.10 + 0.65 * s, 0.14 + 0.72 * s, 0.26 + 0.64 * s, 1);
+      gl.uniform3f(uFog, p.sky[0], p.sky[1], p.sky[2]);
+      gl.clearColor(p.sky[0], p.sky[1], p.sky[2], 1);
     }
 
     function drawRobot(r, sel) {
@@ -447,18 +475,18 @@
 
     function drawShadowsAndRings() {
       gl.enable(gl.BLEND); gl.depthMask(false);
-      bindUnit(cubeBuf);
+      bindUnit(sphereBuf);
       world.robots.forEach(function (r) {
         if (r.indoors && r.pose === 'lie') return;
-        var m = mul(translate(r.x, 0.12, r.z), scale(0.8, 0.01, 0.8));
+        var m = mul(translate(r.x, 0.10, r.z), scale(0.58, 0.018, 0.38));
         gl.uniformMatrix4fv(uM, false, m); gl.vertexAttrib3f(aCol, 0, 0, 0); gl.uniform1f(uAlpha, 0.28);
-        gl.drawArrays(gl.TRIANGLES, 0, 36);
+        gl.drawArrays(gl.TRIANGLES, 0, sphereCount);
         if (r.id === selected || r.id === 'nemo') {
           var c = hexStr(r.rec.identity.color), pulse = 1 + Math.sin(world.time * 3) * 0.06;
           var rs = r.id === selected ? 1.5 : 1.15;
-          m = mul(translate(r.x, 0.13, r.z), scale(rs * pulse, 0.012, rs * pulse));
+          m = mul(translate(r.x, 0.115, r.z), scale(rs * pulse, 0.012, rs * pulse));
           gl.uniformMatrix4fv(uM, false, m); gl.vertexAttrib3f(aCol, c[0], c[1], c[2]); gl.uniform1f(uAlpha, r.id === selected ? 0.55 : 0.32);
-          gl.drawArrays(gl.TRIANGLES, 0, 36);
+          gl.drawArrays(gl.TRIANGLES, 0, sphereCount);
         }
       });
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform1f(uAlpha, 1);
@@ -599,6 +627,7 @@
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         vp = cam.matrix(W / Hh);
         gl.uniformMatrix4fv(uVP, false, vp);
+        var eye = cam.eye(); gl.uniform3f(uEye, eye[0], eye[1], eye[2]);
         drawStatic();
         drawShadowsAndRings();
         drawDynamic();
@@ -768,6 +797,7 @@
   return {
     create: create, ACT_AR: ACT_AR, DO_AR: DO_AR,
     math: { mul: mul, perspective: perspective, lookAt: lookAt, project: project, translate: translate, scale: scale, rotY: rotY, rotX: rotX, ident: ident },
+    lightingProfile: lightingProfile,
     Camera: Camera, buildStatic: buildStatic, buildCube: buildCube, buildSphere: buildSphere
   };
 });
